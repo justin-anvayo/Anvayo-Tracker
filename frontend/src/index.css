@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --color-surface: #ffffff;
+  --color-page: #f8fafc;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Anvayo purple (logo: deep #3D1F60, mid #9E74B2, light #C19FCA). 600 = buttons (white text 7.4:1). */
+  --color-brand-50: #f7f2fb;
+  --color-brand-100: #eee4f6;
+  --color-brand-200: #ddc9ec;
+  --color-brand-300: #c6a6de;
+  --color-brand-400: #ab82cb;
+  --color-brand-500: #8c5db4;
+  --color-brand-600: #6e3f98;
+  --color-brand-700: #58307e;
+  --color-brand-800: #47276a;
+  --color-brand-900: #3d1f60;
+  --shadow-soft: 0 1px 2px rgb(15 23 42 / 0.04), 0 4px 16px -4px rgb(15 23 42 / 0.08);
+  --animate-fade-in: fade-in 0.25s ease-out;
+  --animate-float: float 6s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dropdown-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes confirm-in {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-100;
+}
+
+/* ---- Theme tokens -------------------------------------------------------
+   Light values match Tailwind's defaults. In dark mode the greys flip and the
+   pale tints (50/100/200) become translucent so chips and badges still read.
+   Anything marked .theme-fixed (sidebar, login brand panel) keeps light tokens. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+.dark .theme-fixed {
+  --color-surface: #ffffff;
+  --color-page: #f8fafc;
+  --color-slate-50: #f8fafc;
+  --color-slate-100: #f1f5f9;
+  --color-slate-200: #e2e8f0;
+  --color-slate-300: #cbd5e1;
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+  --color-slate-900: #0f172a;
+  --color-slate-950: #020617;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-700: #1d4ed8;
+  --color-sky-50: #f0f9ff;
+  --color-sky-100: #e0f2fe;
+  --color-sky-200: #bae6fd;
+  --color-sky-700: #0369a1;
+  --color-indigo-50: #eef2ff;
+  --color-indigo-100: #e0e7ff;
+  --color-indigo-200: #c7d2fe;
+  --color-indigo-700: #4338ca;
+  --color-brand-50: #f7f2fb;
+  --color-brand-100: #eee4f6;
+  --color-brand-200: #ddc9ec;
+  --color-brand-500: #8c5db4;
+  --color-brand-600: #6e3f98;
+  --color-brand-700: #58307e;
+  --color-violet-50: #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-700: #6d28d9;
+  --color-purple-50: #faf5ff;
+  --color-purple-100: #f3e8ff;
+  --color-purple-200: #e9d5ff;
+  --color-purple-700: #7e22ce;
+  --color-fuchsia-50: #fdf4ff;
+  --color-fuchsia-100: #fae8ff;
+  --color-fuchsia-200: #f5d0fe;
+  --color-fuchsia-700: #a21caf;
+  --color-pink-50: #fdf2f8;
+  --color-pink-100: #fce7f3;
+  --color-pink-200: #fbcfe8;
+  --color-pink-700: #be185d;
+  --color-rose-50: #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-700: #be123c;
+  --color-red-50: #fef2f2;
+  --color-red-100: #fee2e2;
+  --color-red-200: #fecaca;
+  --color-red-700: #b91c1c;
+  --color-orange-50: #fff7ed;
+  --color-orange-100: #ffedd5;
+  --color-orange-200: #fed7aa;
+  --color-orange-700: #c2410c;
+  --color-amber-50: #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-700: #b45309;
+  --color-emerald-50: #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-700: #047857;
+  --color-green-50: #f0fdf4;
+  --color-green-100: #dcfce7;
+  --color-green-200: #bbf7d0;
+  --color-green-700: #15803d;
+  --color-teal-50: #f0fdfa;
+  --color-teal-100: #ccfbf1;
+  --color-teal-200: #99f6e4;
+  --color-teal-700: #0f766e;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-surface: #111a2c;
+  --color-page: #0a1020;
+  --color-slate-50: #172036;
+  --color-slate-100: #1d2840;
+  --color-slate-200: #28344f;
+  --color-slate-300: #3a4766;
+  --color-slate-400: #64748b;
+  --color-slate-500: #94a3b8;
+  --color-slate-600: #b0bccf;
+  --color-slate-700: #cbd5e1;
+  --color-slate-800: #e2e8f0;
+  --color-slate-900: #f1f5f9;
+  --color-slate-950: #05080f;
+  --color-blue-50: rgb(59 130 246 / 0.12);
+  --color-blue-100: rgb(59 130 246 / 0.2);
+  --color-blue-200: rgb(59 130 246 / 0.35);
+  --color-blue-700: #93c5fd;
+  --color-sky-50: rgb(14 165 233 / 0.12);
+  --color-sky-100: rgb(14 165 233 / 0.2);
+  --color-sky-200: rgb(14 165 233 / 0.35);
+  --color-sky-700: #7dd3fc;
+  --color-indigo-50: rgb(99 102 241 / 0.12);
+  --color-indigo-100: rgb(99 102 241 / 0.2);
+  --color-indigo-200: rgb(99 102 241 / 0.35);
+  --color-indigo-700: #a5b4fc;
+  /* Dark: lifted one step so purple text and buttons stay readable (600: white text 4.8:1; 700 text 7.8:1). */
+  --color-brand-50: rgb(156 107 200 / 0.14);
+  --color-brand-100: rgb(156 107 200 / 0.22);
+  --color-brand-200: rgb(156 107 200 / 0.38);
+  --color-brand-500: #a07ac6;
+  --color-brand-600: #8c5db4;
+  --color-brand-700: #c3a0e0;
+  --color-violet-50: rgb(139 92 246 / 0.12);
+  --color-violet-100: rgb(139 92 246 / 0.2);
+  --color-violet-200: rgb(139 92 246 / 0.35);
+  --color-violet-700: #c4b5fd;
+  --color-purple-50: rgb(168 85 247 / 0.12);
+  --color-purple-100: rgb(168 85 247 / 0.2);
+  --color-purple-200: rgb(168 85 247 / 0.35);
+  --color-purple-700: #d8b4fe;
+  --color-fuchsia-50: rgb(217 70 239 / 0.12);
+  --color-fuchsia-100: rgb(217 70 239 / 0.2);
+  --color-fuchsia-200: rgb(217 70 239 / 0.35);
+  --color-fuchsia-700: #f0abfc;
+  --color-pink-50: rgb(236 72 153 / 0.12);
+  --color-pink-100: rgb(236 72 153 / 0.2);
+  --color-pink-200: rgb(236 72 153 / 0.35);
+  --color-pink-700: #f9a8d4;
+  --color-rose-50: rgb(244 63 94 / 0.12);
+  --color-rose-100: rgb(244 63 94 / 0.2);
+  --color-rose-200: rgb(244 63 94 / 0.35);
+  --color-rose-700: #fda4af;
+  --color-red-50: rgb(239 68 68 / 0.12);
+  --color-red-100: rgb(239 68 68 / 0.2);
+  --color-red-200: rgb(239 68 68 / 0.35);
+  --color-red-700: #fca5a5;
+  --color-orange-50: rgb(249 115 22 / 0.12);
+  --color-orange-100: rgb(249 115 22 / 0.2);
+  --color-orange-200: rgb(249 115 22 / 0.35);
+  --color-orange-700: #fdba74;
+  --color-amber-50: rgb(245 158 11 / 0.12);
+  --color-amber-100: rgb(245 158 11 / 0.2);
+  --color-amber-200: rgb(245 158 11 / 0.35);
+  --color-amber-700: #fcd34d;
+  --color-emerald-50: rgb(16 185 129 / 0.12);
+  --color-emerald-100: rgb(16 185 129 / 0.2);
+  --color-emerald-200: rgb(16 185 129 / 0.35);
+  --color-emerald-700: #6ee7b7;
+  --color-green-50: rgb(34 197 94 / 0.12);
+  --color-green-100: rgb(34 197 94 / 0.2);
+  --color-green-200: rgb(34 197 94 / 0.35);
+  --color-green-700: #86efac;
+  --color-teal-50: rgb(20 184 166 / 0.12);
+  --color-teal-100: rgb(20 184 166 / 0.2);
+  --color-teal-200: rgb(20 184 166 / 0.35);
+  --color-teal-700: #5eead4;
+}
+
+.dark .card { box-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -8px rgb(0 0 0 / 0.5); }
+html.theme-transition, html.theme-transition * { transition: background-color 0.25s, border-color 0.25s, color 0.25s !important; }
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-slate-200 bg-surface px-3 py-2 text-sm text-slate-900 shadow-xs outline-none transition placeholder:text-slate-400 focus:border-brand-500 focus:ring-4 focus:ring-brand-100 disabled:bg-slate-50 disabled:text-slate-500;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-slate-700;
+  }
+  .btn-primary {
+    @apply btn bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-sm shadow-brand-600/30 hover:from-brand-600 hover:to-brand-700;
+  }
+  .btn-secondary {
+    @apply btn border border-slate-200 bg-surface text-slate-700 shadow-xs hover:bg-slate-50 hover:text-slate-900;
+  }
+  .btn-ghost {
+    @apply btn px-2.5 text-slate-600 hover:bg-slate-100 hover:text-slate-900;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-surface shadow-soft;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap;
+  }
+  .th {
+    @apply px-4 py-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .td {
+    @apply px-4 py-3;
+  }
+}
+
+body {
+  @apply bg-page font-sans text-slate-900 antialiased;
+}
+
+/* Thin scrollbars for boards and dropdowns */
+* { scrollbar-width: thin; scrollbar-color: rgb(203 213 225) transparent; }
